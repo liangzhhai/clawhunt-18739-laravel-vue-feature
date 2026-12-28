@@ -22,7 +22,8 @@ function db(string $path = ':memory:'): PDO {
 function svc(PDO $d): AssignmentService { return new AssignmentService($d); }
 
 $checks = [];
-function check(string $id, string $name, callable $fn) use (&$checks) {
+function check(string $id, string $name, callable $fn) {
+    global $checks;
     try { $ok = (bool) $fn(); } catch (Throwable $e) { $ok = false; }
     $checks[$id] = ['name' => $name, 'ok' => $ok];
     echo ($ok ? 'PASS' : 'FAIL') . " $id $name\n";

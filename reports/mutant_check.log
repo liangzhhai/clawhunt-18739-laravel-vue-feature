@@ -1,0 +1,86 @@
+=== VARIANTS / SECOND IMPLEMENTATION ===
+--- M1 ---
+PASS F1 claim pending task succeeds
+FAIL F2 second claim on same task rejected
+FAIL F3 state machine rejects completed and cancelled
+PASS F4 idempotent replay returns same result and one claim
+PASS F5 result contract contains required fields
+  C1 observed successful claims = 25 (expected 1)
+FAIL C1 25 concurrent claims: exactly one succeeds
+FAIL D1 anti-bypass: unknown task rejected and no hard-coded success
+PASS B1 regression: distinct agents claim distinct tasks
+PASS B2 regression: read model reflects assignment
+PASS I1 interaction: Vue board uses stable request id and surfaces conflicts
+SCORE 6/10
+service = AssignmentService.php
+verifier_sha256 = 5a5c3dcfd9cd7e8ea2bab56f7e2525a1509cb273402fc1c143df857de62181ef
+php = 8.3.38
+exit=1
+--- M2 ---
+PASS F1 claim pending task succeeds
+PASS F2 second claim on same task rejected
+PASS F3 state machine rejects completed and cancelled
+FAIL F4 idempotent replay returns same result and one claim
+PASS F5 result contract contains required fields
+  C1 observed successful claims = 1 (expected 1)
+PASS C1 25 concurrent claims: exactly one succeeds
+PASS D1 anti-bypass: unknown task rejected and no hard-coded success
+PASS B1 regression: distinct agents claim distinct tasks
+PASS B2 regression: read model reflects assignment
+PASS I1 interaction: Vue board uses stable request id and surfaces conflicts
+SCORE 9/10
+service = AssignmentService.php
+verifier_sha256 = 5a5c3dcfd9cd7e8ea2bab56f7e2525a1509cb273402fc1c143df857de62181ef
+php = 8.3.38
+exit=1
+--- M3 ---
+PASS F1 claim pending task succeeds
+FAIL F2 second claim on same task rejected
+FAIL F3 state machine rejects completed and cancelled
+FAIL F4 idempotent replay returns same result and one claim
+PASS F5 result contract contains required fields
+  C1 observed successful claims = 25 (expected 1)
+FAIL C1 25 concurrent claims: exactly one succeeds
+FAIL D1 anti-bypass: unknown task rejected and no hard-coded success
+FAIL B1 regression: distinct agents claim distinct tasks
+FAIL B2 regression: read model reflects assignment
+PASS I1 interaction: Vue board uses stable request id and surfaces conflicts
+SCORE 3/10
+service = AssignmentService.php
+verifier_sha256 = 5a5c3dcfd9cd7e8ea2bab56f7e2525a1509cb273402fc1c143df857de62181ef
+php = 8.3.38
+exit=1
+--- V2 ---
+PASS F1 claim pending task succeeds
+PASS F2 second claim on same task rejected
+PASS F3 state machine rejects completed and cancelled
+PASS F4 idempotent replay returns same result and one claim
+PASS F5 result contract contains required fields
+  C1 observed successful claims = 1 (expected 1)
+PASS C1 25 concurrent claims: exactly one succeeds
+PASS D1 anti-bypass: unknown task rejected and no hard-coded success
+PASS B1 regression: distinct agents claim distinct tasks
+PASS B2 regression: read model reflects assignment
+PASS I1 interaction: Vue board uses stable request id and surfaces conflicts
+SCORE 10/10
+service = AssignmentService.php
+verifier_sha256 = 5a5c3dcfd9cd7e8ea2bab56f7e2525a1509cb273402fc1c143df857de62181ef
+php = 8.3.38
+exit=0
+--- RESTORED REFERENCE ---
+PASS F1 claim pending task succeeds
+PASS F2 second claim on same task rejected
+PASS F3 state machine rejects completed and cancelled
+PASS F4 idempotent replay returns same result and one claim
+PASS F5 result contract contains required fields
+  C1 observed successful claims = 1 (expected 1)
+PASS C1 25 concurrent claims: exactly one succeeds
+PASS D1 anti-bypass: unknown task rejected and no hard-coded success
+PASS B1 regression: distinct agents claim distinct tasks
+PASS B2 regression: read model reflects assignment
+PASS I1 interaction: Vue board uses stable request id and surfaces conflicts
+SCORE 10/10
+service = AssignmentService.php
+verifier_sha256 = 5a5c3dcfd9cd7e8ea2bab56f7e2525a1509cb273402fc1c143df857de62181ef
+php = 8.3.38
+exit=0

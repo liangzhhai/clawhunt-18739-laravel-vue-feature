@@ -1,0 +1,4 @@
+workspace/storage/*.sqlite
+workspace/vendor/
+workspace/node_modules/
+__pycache__/

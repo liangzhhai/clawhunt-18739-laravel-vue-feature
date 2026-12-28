@@ -1,0 +1,19 @@
+name: toolchain-probe
+on: [push, workflow_dispatch]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, fileinfo, openssl, ctype, json, tokenizer, xml, dom
+          tools: composer:v2
+      - name: versions
+        run: |
+          echo "=== ENV ==="; uname -a; php -v; composer --version; node --version; npm --version; php -m
+      - name: laravel install probe
+        run: composer create-project laravel/laravel:^11.0 probe-laravel --no-interaction --prefer-dist --no-scripts
+      - name: artisan
+        run: cd probe-laravel && php artisan --version && php artisan list --raw | head -40
